@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "apify-hardware": {
+      "url": "https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Weekly Hardware BOM Sourcing & Risk Audit (Apify)",
+  "nodes": [
+    {
+      "name": "Weekly Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+        }
+      }
+    },
+    {
+      "name": "Run BOM 5-Source Aggregator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [520, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/xinghan~bom-sourcing-aggregator-actor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "maxTotalChargeUsd", "value": "0.50" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"bomItems\": [\n    {\"mpn\": \"STM32F103C8T6\", \"quantity\": 100, \"designator\": \"U1\"},\n    {\"mpn\": \"AMS1117-3.3\", \"quantity\": 100, \"designator\": \"U2\"},\n    {\"mpn\": \"NE555DR\", \"quantity\": 500, \"designator\": \"U3\"}\n  ],\n  \"includeEcad\": true,\n  \"maxOffersPerPart\": 10\n}"
+      }
+    }
+  ],
+  "connections": {
+    "Weekly Trigger": {
+      "main": [[{ "node": "Run BOM 5-Source Aggregator", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {}
+}

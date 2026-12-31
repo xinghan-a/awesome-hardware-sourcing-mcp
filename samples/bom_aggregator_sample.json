@@ -1,0 +1,24 @@
+[
+  {
+    "mpn": "STM32F103C8T6",
+    "designator": "U1",
+    "requestedQty": 100,
+    "supplyRisk": "LOW_RISK",
+    "bestDistributor": "LCSC / JLCPCB",
+    "bestUnitPriceUsd": 1.1287,
+    "highestUnitPriceUsd": 9.03,
+    "priceSpreadPct": 87.5,
+    "jlcpcbPartNumber": "C8734",
+    "jlcpcbLibraryType": "Preferred",
+    "jlcpcbExtendedFeeUsd": 0.0,
+    "ecadAvailable": true,
+    "model3dObjUrl": "https://modules.easyeda.com/3dmodel/<uuid>",
+    "sourceStatuses": {
+      "lcsc": "ok",
+      "oemstrade": "ok",
+      "findchips": "ok",
+      "datasheetarchive": "ok",
+      "easyeda": "ok"
+    }
+  }
+]
