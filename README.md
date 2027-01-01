@@ -1,88 +1,178 @@
-# Awesome Hardware Sourcing, PCB & Compliance APIs (MCP-Ready)
+# Awesome Hardware Sourcing & Compliance MCP + RapidAPI Hub
 
-> Curated production-grade **pure-HTTP APIs & Model Context Protocol (MCP) tools** for hardware engineers, EMS buyers, supply-chain teams, and AI agents. No browser overhead, no distributor API keys, pay-per-event pricing.
+[![Apify MCP](https://img.shields.io/badge/Apify-MCP%20Ready-00C7B7?logo=apify&logoColor=white)](https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor)
+[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-12%20Live%20APIs-0055DA?logo=rapidapi&logoColor=white)](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/hardware-bom-multi-distributor-sourcing-api)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
 
-[![Apify MCP](https://img.shields.io/badge/MCP-mcp.apify.com-00B894?style=flat-square)](https://mcp.apify.com)
-[![Pricing](https://img.shields.io/badge/Billing-Pay%20Per%20Event-0984E3?style=flat-square)](https://apify.com/xinghan)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+Zero-source public showcase and client quickstart hub for **electronic component sourcing, 3D ECAD models, PCB fabrication quotes, semiconductor PCN/EOL alerts, and global wireless/telecom compliance intelligence**—accessible via **RapidAPI REST endpoints** and **Apify Store Actors / MCP**.
 
----
-
-## Live Production Tools (Apify Store)
-
-| Tool | What It Solves | Key Output | Store Link |
-| :--- | :--- | :--- | :--- |
-| **BOM 5-Source Sourcing & ECAD Aggregator** | Compare stock, tiered USD pricing, JLCPCB Basic/Preferred fees, datasheets & EasyEDA 3D models across 5 sources per BOM line | Best unit price, spread %, stock risk flag (`LOW_RISK` / `SINGLE_SOURCE` / `LOW_STOCK` / `OUT_OF_STOCK`), 3D OBJ URL | [Run on Apify](https://apify.com/xinghan/bom-sourcing-aggregator-actor) |
-| **PCBShopper PCB & PCBA Instant Quotes** | Real-time bare-board and PCBA assembly quotes across 23+ fabricators | Board price, DHL/FedEx/UPS shipping, lead time, factory ratings | [Run on Apify](https://apify.com/xinghan/pcbshopper-quotes-actor) |
-| **EasyEDA ECAD Symbols, Footprints & 3D Models** | Look up CAD metadata and Wavefront OBJ 3D models by MPN or LCSC `Cxxxxx` code | Schematic pinouts, PCB footprint metadata, stock pricing, direct `.obj` 3D URL | [Run on Apify](https://apify.com/xinghan/easyeda-cad-parts-actor) |
-| **Bluetooth SIG Qualified Products & Listings** | Verify official Bluetooth qualifications, QDIDs, company declarations & profiles | Listing ID, QDID, BT version, qualification dates, enforcement flags | [Run on Apify](https://apify.com/xinghan/bluetooth-sig-listings-actor) |
-| **DatasheetArchive Datasheets & Distributor Pricing** | Index component PDF datasheets alongside multi-distributor inventory and price breaks | PDF links, page count, ECAD indicator, authorized stock & tiered pricing | [Run on Apify](https://apify.com/xinghan/datasheetarchive-parts-actor) |
-
-> Note: This repository contains **client integration examples, MCP configs, and sanitized sample payloads only** (no scraper source code). For community directory copy-paste templates (`awesome-mcp-servers`, Smithery, Glama, PulseMCP, Show HN), see [`DIRECTORY-SUBMISSIONS.md`](DIRECTORY-SUBMISSIONS.md).
+> **Zero-Source Notice:** This repository contains documentation, schemas, and client integration examples only. No proprietary scraper logic, credentials, or API keys are included. For community directory copy-paste templates (`awesome-mcp-servers`, Smithery, Glama, PulseMCP, Show HN), see [`DIRECTORY-SUBMISSIONS.md`](DIRECTORY-SUBMISSIONS.md).
 
 ---
 
-## Pre-Configured One-Click Use Cases (Apify Public Tasks)
+## 1. 12 Live RapidAPI REST APIs
 
-Run ready-made hardware sourcing, PCB quoting, ECAD, datasheet, and certification workflows directly in the Apify Console or via API/MCP without manual setup:
+All APIs provide a free evaluation tier (`$0/mo`) with instant JSON responses over standard `X-RapidAPI-Key` authentication.
 
-| Use Case | Parent Actor | Pre-Filled Scenario | One-Click Link |
-| :--- | :--- | :--- | :--- |
-| **JLCPCB BOM Basic Parts, Stock & 3D CAD Checker** | BOM 5-Source Aggregator | `STM32F103C8T6`, `AMS1117-3.3`, `NE555DR` — check `$3` extended fee savings, stock risk & 3D `.obj` links | [Open Task](https://apify.com/xinghan/bom-sourcing-aggregator-actor/examples/jlcpcb-bom-basic-parts-stock-3d-cad-checker) |
-| **Electronic Component Multi-Source Price & Risk Scanner** | BOM 5-Source Aggregator | `RP2040` (qty 100) & `NE555DR` (qty 500) — best unit price, spread %, global stock & risk flags | [Open Task](https://apify.com/xinghan/bom-sourcing-aggregator-actor/examples/electronic-component-multi-source-price-risk-scanner) |
-| **4-Layer PCB Prototype Price & DHL Shipping Comparator** | PCBShopper Quotes | 4-layer `100x100mm`, qty 10 — compare 16+ fabs with DHL shipping, landed cost & ratings | [Open Task](https://apify.com/xinghan/pcbshopper-quotes-actor/examples/4-layer-pcb-prototype-price-dhl-shipping-comparator) |
-| **Turnkey PCBA Assembly Cost & Lead-Time Estimator** | PCBShopper Quotes | 4-layer, qty 10, 20 BOM lines, 50 SMT placements — turnkey assembly quotes & lead times | [Open Task](https://apify.com/xinghan/pcbshopper-quotes-actor/examples/turnkey-pcba-assembly-cost-lead-time-estimator) |
-| **LCSC Part to 3D OBJ Model & PCB Footprint Exporter** | EasyEDA ECAD | `C8734`, `C2040` — pad geometry, symbol pinouts, stock pricing & verified `.obj` 3D URL | [Open Task](https://apify.com/xinghan/easyeda-cad-parts-actor/examples/lcsc-part-to-3d-obj-model-pcb-footprint-exporter) |
-| **STM32 & ESP32 Schematic Symbol Pinout JSON Extractor** | EasyEDA ECAD | `STM32F103C8T6`, `AMS1117-3.3` — structured schematic pins, electrical types & package info | [Open Task](https://apify.com/xinghan/easyeda-cad-parts-actor/examples/stm32-esp32-schematic-symbol-pinout-json-extractor) |
-| **BLE 5.4 & 6.0 Chipset QDID Qualification Lookup** | Bluetooth SIG Listings | `Espressif`, `Nordic Semiconductor` — QDIDs, Declaration Numbers & qualification dates | [Open Task](https://apify.com/xinghan/bluetooth-sig-listings-actor/examples/ble-5-4-6-0-chipset-qdid-qualification-lookup) |
-| **Bluetooth SIG Brand & Competitor Certification Monitor** | Bluetooth SIG Listings | `Realtek`, `Telink` — monitor new certified products, QDIDs & enforcement status | [Open Task](https://apify.com/xinghan/bluetooth-sig-listings-actor/examples/bluetooth-sig-brand-competitor-certification-monitor) |
-| **Semiconductor PDF Datasheet & ECAD Flag Batch Finder** | DatasheetArchive | `STM32F407VGT6`, `LM2596S-5.0` — PDF datasheet URLs, page counts & ECAD flags | [Open Task](https://apify.com/xinghan/datasheetarchive-parts-actor/examples/semiconductor-pdf-datasheet-ecad-flag-batch-finder) |
-| **Authorized Distributor IC Stock & Tiered Price Lookup** | DatasheetArchive | `INA219AIDCNR`, `ADS1115IDGSR` — qty-100 tiered price breaks, stock & PDF links | [Open Task](https://apify.com/xinghan/datasheetarchive-parts-actor/examples/authorized-distributor-ic-stock-tiered-price-lookup) |
+| # | API Name | Primary Endpoint | Core Use Case | Pricing Tiers (USD/mo) | RapidAPI Hub |
+|---:|---|---|---|---|---|
+| 1 | **Hardware BOM & Multi-Distributor Sourcing API** | `GET /v1/bom/part`<br>`POST /v1/bom/quote` | Multi-distributor stock, price breaks, and BOM cost rollup | `$0` / `$19` / `$59` / `$149` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/hardware-bom-multi-distributor-sourcing-api) |
+| 2 | **EasyEDA & LCSC 3D ECAD Component API** | `GET /v1/ecad/component` | Footprint, schematic symbol, and 3D STEP/OBJ lookup by LCSC/MPN | `$0` / `$15` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/easyeda-lcsc-3d-ecad-component-api) |
+| 3 | **Wireless EU RED EN 18031 & CRA Compliance API** | `GET /v1/wireless/audit` | EU RED EN 18031 cybersecurity & Cyber Resilience Act readiness | `$0` / `$29` / `$89` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/wireless-eu-red-en-18031-cra-compliance-api) |
+| 4 | **Semiconductor PCN, EOL & Security Advisory API** | `GET /v1/pcn/notices` | Product Change Notices, End-of-Life alerts, and silicon errata | `$0` / `$19` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/semiconductor-pcn-eol-security-advisory-api) |
+| 5 | **PCB Fabrication Instant Quotes Comparator API** | `GET /v1/pcb/quotes`<br>`POST /v1/pcb/quotes` | Multi-fab PCB manufacturing price & lead-time comparison | `$0` / `$19` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/pcb-fabrication-instant-quotes-comparator-api) |
+| 6 | **EU TED Public Tenders & Procurement API** | `GET /v1/tenders/search` | European Union Tenders Electronic Daily hardware & ICT notices | `$0` / `$19` / `$59` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/eu-ted-public-tenders-procurement-api1) |
+| 7 | **3GPP 5G & 6G Specifications Archive API** | `GET /v1/3gpp/specs` | 3GPP Release 15–19 technical specifications & working-group docs | `$0` / `$19` / `$59` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/3gpp-5g-6g-specifications-archive-api) |
+| 8 | **ETSI Telecom & EU RED Standards API** | `GET /v1/etsi/standards` | ETSI harmonized telecom & radio standards metadata lookup | `$0` / `$19` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/etsi-telecom-eu-red-standards-api) |
+| 9 | **Bluetooth SIG Qualified Products & QDID API** | `GET /v1/bluetooth/listings` | Bluetooth SIG QDID, Declaration ID, and profile qualification search | `$0` / `$19` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/bluetooth-sig-qualified-products-qdid-api) |
+| 10 | **Khronos Conformant GPU, Vulkan & OpenXR API** | `GET /v1/khronos/products` | Khronos Group conformant GPU, Vulkan, OpenGL, and OpenXR products | `$0` / `$15` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/khronos-conformant-gpu-vulkan-openxr-api) |
+| 11 | **Open-Source Hardware Projects & BOM API** | `GET /v1/projects/search`<br>`GET /v1/projects/detail` | Open-source hardware designs, licenses, and structured BOM lists | `$0` / `$15` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/open-source-hardware-projects-bom-api) |
+| 12 | **Electronic Datasheets & OEMsTrade Stock API** | `GET /v1/datasheets/search` | PDF datasheet links, specs, and OEMsTrade distributor stock checks | `$0` / `$19` / `$49` | [Open on RapidAPI](https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/electronic-datasheets-oemstrade-stock-api) |
 
 ---
 
-## 1. One-Line MCP Setup (Claude Desktop / Cursor / AI Agents)
+## 2. 5 Live Apify Store Actors & 10 One-Click Public Tasks
 
-Connect all 5 live hardware tools directly via the official [Apify MCP Server](https://mcp.apify.com):
+Run batch hardware sourcing, ECAD extraction, and qualification lookups directly on Apify Cloud—or connect them to AI agents via Apify MCP.
 
-### Claude Desktop (`claude_desktop_config.json`)
+### Live Apify Store Actors
 
-See [`mcp/claude_desktop_config.json`](mcp/claude_desktop_config.json):
+| # | Actor | Focus | Store Link |
+|---:|---|---|---|
+| 1 | `xinghan/bom-sourcing-aggregator-actor` | Multi-distributor BOM stock & unit pricing aggregation | [Apify Store](https://apify.com/xinghan/bom-sourcing-aggregator-actor) |
+| 2 | `xinghan/pcbshopper-quotes-actor` | Live PCB fabrication quotes across global board houses | [Apify Store](https://apify.com/xinghan/pcbshopper-quotes-actor) |
+| 3 | `xinghan/easyeda-cad-parts-actor` | EasyEDA / LCSC schematic symbols, footprints & 3D models | [Apify Store](https://apify.com/xinghan/easyeda-cad-parts-actor) |
+| 4 | `xinghan/bluetooth-sig-listings-actor` | Bluetooth SIG QDID & qualified product database search | [Apify Store](https://apify.com/xinghan/bluetooth-sig-listings-actor) |
+| 5 | `xinghan/datasheetarchive-parts-actor` | Electronic component datasheets & cross-reference search | [Apify Store](https://apify.com/xinghan/datasheetarchive-parts-actor) |
+
+### 10 One-Click Public Tasks
+
+Launch pre-scoped hardware workflows directly from each Actor's public Store page:
+
+| # | Public Task Preset | Backing Actor | Direct Link |
+|---:|---|---|---|
+| 1 | **JLCPCB BOM Basic Parts, Stock & 3D CAD Checker** | `xinghan/bom-sourcing-aggregator-actor` | [Open Task](https://apify.com/xinghan/bom-sourcing-aggregator-actor/examples/jlcpcb-bom-basic-parts-stock-3d-cad-checker) |
+| 2 | **Electronic Component Multi-Source Price & Risk Scanner** | `xinghan/bom-sourcing-aggregator-actor` | [Open Task](https://apify.com/xinghan/bom-sourcing-aggregator-actor/examples/electronic-component-multi-source-price-risk-scanner) |
+| 3 | **4-Layer PCB Prototype Price & DHL Shipping Comparator** | `xinghan/pcbshopper-quotes-actor` | [Open Task](https://apify.com/xinghan/pcbshopper-quotes-actor/examples/4-layer-pcb-prototype-price-dhl-shipping-comparator) |
+| 4 | **Turnkey PCBA Assembly Cost & Lead-Time Estimator** | `xinghan/pcbshopper-quotes-actor` | [Open Task](https://apify.com/xinghan/pcbshopper-quotes-actor/examples/turnkey-pcba-assembly-cost-lead-time-estimator) |
+| 5 | **LCSC Part to 3D OBJ Model & PCB Footprint Exporter** | `xinghan/easyeda-cad-parts-actor` | [Open Task](https://apify.com/xinghan/easyeda-cad-parts-actor/examples/lcsc-part-to-3d-obj-model-pcb-footprint-exporter) |
+| 6 | **STM32 & ESP32 Schematic Symbol Pinout JSON Extractor** | `xinghan/easyeda-cad-parts-actor` | [Open Task](https://apify.com/xinghan/easyeda-cad-parts-actor/examples/stm32-esp32-schematic-symbol-pinout-json-extractor) |
+| 7 | **BLE 5.4 & 6.0 Chipset QDID Qualification Lookup** | `xinghan/bluetooth-sig-listings-actor` | [Open Task](https://apify.com/xinghan/bluetooth-sig-listings-actor/examples/ble-5-4-6-0-chipset-qdid-qualification-lookup) |
+| 8 | **Bluetooth SIG Brand & Competitor Certification Monitor** | `xinghan/bluetooth-sig-listings-actor` | [Open Task](https://apify.com/xinghan/bluetooth-sig-listings-actor/examples/bluetooth-sig-brand-competitor-certification-monitor) |
+| 9 | **Semiconductor PDF Datasheet & ECAD Flag Batch Finder** | `xinghan/datasheetarchive-parts-actor` | [Open Task](https://apify.com/xinghan/datasheetarchive-parts-actor/examples/semiconductor-pdf-datasheet-ecad-flag-batch-finder) |
+| 10 | **Authorized Distributor IC Stock & Tiered Price Lookup** | `xinghan/datasheetarchive-parts-actor` | [Open Task](https://apify.com/xinghan/datasheetarchive-parts-actor/examples/authorized-distributor-ic-stock-tiered-price-lookup) |
+
+---
+
+## 3. One-Line MCP Setup
+
+Connect all 5 live hardware sourcing Actors to **Claude Desktop, Cursor, Windsurf, or any MCP-compatible client** using the Apify MCP endpoint:
+
+```text
+https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor
+```
+
+### Example `mcp.json` Configuration
+
+Ready-to-use config files: [`mcp/claude_desktop_config.json`](mcp/claude_desktop_config.json) and [`mcp/cursor_mcp.json`](mcp/cursor_mcp.json). Set `APIFY_TOKEN` in your environment (never commit tokens to Git):
 
 ```json
 {
   "mcpServers": {
     "hardware-sourcing": {
-      "url": "https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor"
+      "url": "https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
     }
   }
 }
 ```
 
-### Cursor (`.cursor/mcp.json`)
-
-Copy [`mcp/cursor_mcp.json`](mcp/cursor_mcp.json) into your project's `.cursor/mcp.json`, authenticate with your Apify token, and ask your agent:
-
-- *"Run a 5-source BOM arbitrage audit for `STM32F103C8T6` (qty 100), `AMS1117-3.3` (qty 100), and `NE555DR` (qty 500). Flag single-source risks and return JLCPCB Basic/Preferred status plus 3D model links."*
-- *"Compare 4-layer, 100x100mm PCB fabrication quotes for qty 10 including DHL shipping and total lead time."*
-- *"Check whether `ESP32-S3` has active Bluetooth SIG qualified listings and return the latest declaration dates."*
-
 ---
 
-## 2. Python REST API Quickstart
+## 4. RapidAPI Quickstart
 
-Run [`examples/bom_arbitrage_audit.py`](examples/bom_arbitrage_audit.py) with `APIFY_TOKEN` set in your environment:
+Export your RapidAPI key as an environment variable before running any snippet:
 
 ```bash
-export APIFY_TOKEN="apify_api_your_token_here"
-python examples/bom_arbitrage_audit.py
+export RAPIDAPI_KEY="your-rapidapi-key-here"
+```
+
+### cURL
+
+```bash
+curl -sS --get "https://hardware-bom-multi-distributor-sourcing-api.p.rapidapi.com/v1/bom/part" \
+  --data-urlencode "q=STM32F407VGT6" \
+  --data-urlencode "qty=100" \
+  -H "X-RapidAPI-Key: ${RAPIDAPI_KEY}" \
+  -H "X-RapidAPI-Host: hardware-bom-multi-distributor-sourcing-api.p.rapidapi.com"
+```
+
+### Python (Zero-Dependency Stdlib)
+
+Full runnable script: [`examples/rapidapi_quickstart.py`](examples/rapidapi_quickstart.py)
+
+```bash
+python3 examples/rapidapi_quickstart.py
 ```
 
 ```python
-import os, json, urllib.request
+import json
+import os
+import urllib.parse
+import urllib.request
+
+api_key = os.environ["RAPIDAPI_KEY"]
+host = "hardware-bom-multi-distributor-sourcing-api.p.rapidapi.com"
+url = f"https://{host}/v1/bom/part?" + urllib.parse.urlencode({"q": "STM32F407VGT6", "qty": 100})
+
+req = urllib.request.Request(
+    url,
+    headers={"X-RapidAPI-Key": api_key, "X-RapidAPI-Host": host},
+)
+with urllib.request.urlopen(req, timeout=20) as resp:
+    print(json.dumps(json.loads(resp.read().decode("utf-8")), indent=2))
+```
+
+### Node.js 18+ (Native `fetch`)
+
+Full runnable script: [`examples/rapidapi_quickstart.mjs`](examples/rapidapi_quickstart.mjs)
+
+```bash
+node examples/rapidapi_quickstart.mjs
+```
+
+```js
+const host = "hardware-bom-multi-distributor-sourcing-api.p.rapidapi.com";
+const res = await fetch(`https://${host}/v1/bom/part?q=STM32F407VGT6&qty=100`, {
+  headers: {
+    "X-RapidAPI-Key": process.env.RAPIDAPI_KEY,
+    "X-RapidAPI-Host": host,
+  },
+});
+console.log(await res.json());
+```
+
+---
+
+## 5. Apify Python REST & n8n Template
+
+### Apify Synchronous Dataset Run (Python)
+
+Full runnable script: [`examples/bom_arbitrage_audit.py`](examples/bom_arbitrage_audit.py) | Sanitized output sample: [`samples/bom_aggregator_sample.json`](samples/bom_aggregator_sample.json)
+
+```python
+import json
+import os
+import urllib.request
 
 token = os.environ["APIFY_TOKEN"]
-url = f"https://api.apify.com/v2/acts/xinghan~bom-sourcing-aggregator-actor/run-sync-get-dataset-items?token={token}"
+endpoint = (
+    "https://api.apify.com/v2/acts/"
+    "xinghan~bom-sourcing-aggregator-actor/"
+    "run-sync-get-dataset-items"
+)
 payload = json.dumps({
     "bomItems": [
         {"mpn": "STM32F103C8T6", "quantity": 100, "designator": "U1"},
@@ -92,33 +182,65 @@ payload = json.dumps({
     "maxOffersPerPart": 10,
 }).encode("utf-8")
 
-req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-with urllib.request.urlopen(req, timeout=120) as resp:
+req = urllib.request.Request(
+    endpoint,
+    data=payload,
+    method="POST",
+    headers={
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+    },
+)
+with urllib.request.urlopen(req, timeout=60) as resp:
     items = json.loads(resp.read().decode("utf-8"))
-print(json.dumps(items, indent=2))
+    print(json.dumps(items[:3], indent=2))
 ```
 
-See [`samples/bom_aggregator_sample.json`](samples/bom_aggregator_sample.json) for a full sanitized output example.
+### n8n HTTP Request Node Template
 
----
+Import or paste this node definition into n8n and bind your `RAPIDAPI_KEY` credential/env variable:
 
-## 3. n8n Automation Template
-
-Import [`examples/n8n_bom_sourcing_workflow.json`](examples/n8n_bom_sourcing_workflow.json) into n8n to trigger automated BOM cost audits from Google Sheets, webhooks, or Slack on a weekly schedule.
-
----
-
-## 4. Coming Soon (Private Beta Queue)
-
-Additional pure-HTTP hardware & compliance Actors currently in private staging:
-
-- **EU RED EN 18031 / CRA Wireless Compliance & Firmware CVE Audit** (`Bluetooth SIG + ETSI + NVD + CISA KEV + OSV.dev`)
-- **Semiconductor PCN / EOL & Silicon Errata Monitor** (`Espressif + Raspberry Pi PIP`)
-- **Open-Source Hardware Project & BOM Extractor** (`Hackaday.io + Electromaker.io`)
-- **LCSC & JLCPCB BOM Parts Scraper** · **OEMsTrade Stock & Price** · **FindChips Multi-Distributor** · **ETSI Standards** · **3GPP 5G/6G Specs** · **Khronos Conformant Hardware**
+```json
+{
+  "name": "Hardware BOM Lookup (RapidAPI)",
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "position": [420, 300],
+  "parameters": {
+    "method": "GET",
+    "url": "https://hardware-bom-multi-distributor-sourcing-api.p.rapidapi.com/v1/bom/part",
+    "sendQuery": true,
+    "queryParameters": {
+      "parameters": [
+        {
+          "name": "q",
+          "value": "={{ $json.q || 'STM32F407VGT6' }}"
+        },
+        {
+          "name": "qty",
+          "value": "={{ $json.qty || 100 }}"
+        }
+      ]
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+      "parameters": [
+        {
+          "name": "X-RapidAPI-Key",
+          "value": "={{ $env.RAPIDAPI_KEY }}"
+        },
+        {
+          "name": "X-RapidAPI-Host",
+          "value": "hardware-bom-multi-distributor-sourcing-api.p.rapidapi.com"
+        }
+      ]
+    }
+  }
+}
+```
 
 ---
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT License. See [LICENSE](LICENSE) for details.
