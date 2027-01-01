@@ -5,6 +5,8 @@
 [![Apify MCP](https://img.shields.io/badge/MCP-mcp.apify.com-00B894?style=flat-square)](https://mcp.apify.com)
 [![Pricing](https://img.shields.io/badge/Billing-Pay%20Per%20Event-0984E3?style=flat-square)](https://apify.com/xinghan)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-xinghan-a-awesome-hardware-sourcing-mcp-77dde3b2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-xinghan-a-awesome-hardware-sourcing-mcp-77dde3b2)
+
 
 ---
 
