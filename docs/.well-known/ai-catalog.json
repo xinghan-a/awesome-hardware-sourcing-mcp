@@ -1,0 +1,25 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Hardware Sourcing, PCB & Compliance MCP Toolkit",
+    "documentationUrl": "https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/",
+    "identifier": "did:web:xinghan-a.github.io"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:xinghan-a.github.io:hardware:mcp",
+      "displayName": "Hardware Sourcing, PCB & Compliance MCP Toolkit",
+      "type": "application/mcp-server-card+json",
+      "url": "https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/.well-known/mcp/server-card.json",
+      "description": "Zero-source remote & local stdio MCP toolkit for 5-source electronics BOM arbitrage, JLCPCB Basic/Extended fee checks, PCBShopper 23+ fab PCB/PCBA quotes, EasyEDA 3D OBJ models, PDF datasheets, Bluetooth SIG QDIDs, EU RED/CRA audits, and semiconductor PCN notices.",
+      "representativeQueries": [
+        "compare electronics BOM pricing across LCSC JLCPCB OEMsTrade FindChips",
+        "check JLCPCB basic vs extended parts $3 fee savings",
+        "compare 4-layer PCB prototype quotes with DHL shipping",
+        "find EasyEDA 3D OBJ model and PCB footprint for LCSC C-code",
+        "verify Bluetooth SIG QDID qualified products",
+        "search semiconductor PDF datasheet and authorized distributor stock"
+      ]
+    }
+  ]
+}

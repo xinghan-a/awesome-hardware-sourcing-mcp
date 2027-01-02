@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hardware Sourcing, PCB &amp; Compliance MCP Toolkit</title>
+  <meta name="description" content="Zero-dependency stdio MCP server, remote Apify Streamable HTTP endpoint, 10 one-click Public Tasks, and 12 RapidAPI Hub REST APIs for electronics BOM arbitrage, PCB/PCBA quoting, EasyEDA 3D CAD, datasheets, and Bluetooth SIG verification." />
+  <style>
+    :root {
+      --bg: #0a0f14;
+      --surface: #111822;
+      --surface-2: #161f2c;
+      --border: #223044;
+      --text: #e6edf3;
+      --muted: #93a4b7;
+      --accent: #00d4aa;
+      --accent-2: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #0e2231 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
+    }
+    .badge.alt { color: var(--accent-2); }
+    h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 16px; max-width: 780px; margin: 0 0 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .btn.primary { background: var(--accent); color: #05221c; border-color: var(--accent); }
+    section { margin-top: 34px; }
+    h2 { font-size: 20px; margin: 0 0 14px; border-left: 3px solid var(--accent); padding-left: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .codebox {
+      position: relative; background: #070b10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; color: #c9d6e5;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; cursor: pointer;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 10px; font-size: 12px;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--text); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    code { font-family: var(--mono); font-size: 12.5px; color: #9be9d8; }
+    .table-wrap { overflow-x: auto; border-radius: 10px; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badges">
+        <span class="badge">Zero-Dependency Stdio MCP</span>
+        <span class="badge alt">Streamable HTTP (mcp.apify.com)</span>
+        <span class="badge">5 Apify Actors · 10 Public Tasks</span>
+        <span class="badge alt">12 RapidAPI Hub REST APIs</span>
+      </div>
+      <h1>Hardware Sourcing, PCB &amp; Compliance MCP Toolkit</h1>
+      <p class="lead">
+        Pure-HTTP electronics supply-chain, PCB/PCBA quoting, EasyEDA 3D CAD, PDF datasheet, Bluetooth SIG QDID, EU RED EN 18031 / CRA, and semiconductor PCN tools for hardware engineers and AI agents. Zero browser overhead, zero distributor API keys, MIT-licensed thin client.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/xinghan-a/awesome-hardware-sourcing-mcp">GitHub Repository</a>
+        <a class="btn" href="https://apify.com/xinghan">Apify Store Profile</a>
+        <a class="btn" href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/hardware-bom-multi-distributor-sourcing-api">RapidAPI Hub</a>
+        <a class="btn" href="https://glama.ai/mcp/servers">Glama MCP Registry</a>
+        <a class="btn" href="./.well-known/ai-catalog.json">AI Catalog JSON</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Quick Setup — Local Stdio MCP (npx)</h2>
+      <div class="codebox">
+        <button class="copy-btn" data-copy="cfg-stdio">Copy</button>
+<pre id="cfg-stdio">{
+  "mcpServers": {
+    "hardware-sourcing": {
+      "command": "npx",
+      "args": ["-y", "github:xinghan-a/awesome-hardware-sourcing-mcp"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN",
+        "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY"
+      }
+    }
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Setup — Remote Streamable HTTP (No Install)</h2>
+      <div class="codebox">
+        <button class="copy-btn" data-copy="cfg-remote">Copy</button>
+<pre id="cfg-remote">{
+  "mcpServers": {
+    "hardware-sourcing": {
+      "url": "https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor"
+    }
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>8 MCP Tools (Read-Only, Annotated)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool Name</th><th>Backend</th><th>What It Returns</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>bom_sourcing_audit</code></td><td>Apify</td><td>5-source stock, tiered USD price, spread %, risk flag, JLCPCB Basic/Extended fee, PDF &amp; 3D OBJ link</td></tr>
+            <tr><td><code>pcb_fabrication_quotes</code></td><td>Apify</td><td>Bare PCB (16+ fabs) &amp; PCBA (7+ fabs) quotes with DHL/FedEx/UPS shipping, lead time &amp; ratings</td></tr>
+            <tr><td><code>easyeda_ecad_lookup</code></td><td>Apify</td><td>Schematic symbol pinouts, PCB footprint pad geometry, stock pricing &amp; Wavefront <code>.obj</code> URL</td></tr>
+            <tr><td><code>bluetooth_sig_lookup</code></td><td>Apify</td><td>Official Bluetooth SIG QDIDs, Declaration Numbers, core spec versions &amp; enforcement status</td></tr>
+            <tr><td><code>datasheet_and_distributor_search</code></td><td>Apify</td><td>PDF datasheet links, page counts, ECAD flags &amp; authorized distributor qty-break pricing</td></tr>
+            <tr><td><code>rapidapi_bom_part_lookup</code></td><td>RapidAPI</td><td>Low-latency single-MPN multi-distributor stock &amp; price-break lookup</td></tr>
+            <tr><td><code>rapidapi_wireless_red_cra_audit</code></td><td>RapidAPI</td><td>EU RED EN 18031 cybersecurity &amp; CRA wireless compliance audit signals</td></tr>
+            <tr><td><code>rapidapi_semiconductor_pcn_notices</code></td><td>RapidAPI</td><td>Semiconductor PCN, EOL advisories &amp; silicon errata notices</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>5 Live Apify Store Actors &amp; 10 One-Click Tasks</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://apify.com/xinghan/bom-sourcing-aggregator-actor">BOM 5-Source Aggregator</a></h3>
+          <p><a href="https://apify.com/xinghan/bom-sourcing-aggregator-actor/examples/jlcpcb-bom-basic-parts-stock-3d-cad-checker">JLCPCB Basic Parts &amp; 3D CAD Checker</a> · <a href="https://apify.com/xinghan/bom-sourcing-aggregator-actor/examples/electronic-component-multi-source-price-risk-scanner">Multi-Source Price &amp; Risk Scanner</a></p>
+        </div>
+        <div class="card">
+          <h3><a href="https://apify.com/xinghan/pcbshopper-quotes-actor">PCBShopper PCB &amp; PCBA Quotes</a></h3>
+          <p><a href="https://apify.com/xinghan/pcbshopper-quotes-actor/examples/4-layer-pcb-prototype-price-dhl-shipping-comparator">4-Layer PCB + DHL Comparator</a> · <a href="https://apify.com/xinghan/pcbshopper-quotes-actor/examples/turnkey-pcba-assembly-cost-lead-time-estimator">Turnkey PCBA Cost Estimator</a></p>
+        </div>
+        <div class="card">
+          <h3><a href="https://apify.com/xinghan/easyeda-cad-parts-actor">EasyEDA ECAD &amp; 3D Models</a></h3>
+          <p><a href="https://apify.com/xinghan/easyeda-cad-parts-actor/examples/lcsc-part-to-3d-obj-model-pcb-footprint-exporter">LCSC to 3D OBJ &amp; Footprint</a> · <a href="https://apify.com/xinghan/easyeda-cad-parts-actor/examples/stm32-esp32-schematic-symbol-pinout-json-extractor">STM32/ESP32 Symbol Pinout JSON</a></p>
+        </div>
+        <div class="card">
+          <h3><a href="https://apify.com/xinghan/bluetooth-sig-listings-actor">Bluetooth SIG Listings</a></h3>
+          <p><a href="https://apify.com/xinghan/bluetooth-sig-listings-actor/examples/ble-5-4-6-0-chipset-qdid-qualification-lookup">BLE 5.4/6.0 QDID Lookup</a> · <a href="https://apify.com/xinghan/bluetooth-sig-listings-actor/examples/bluetooth-sig-brand-competitor-certification-monitor">Brand Certification Monitor</a></p>
+        </div>
+        <div class="card">
+          <h3><a href="https://apify.com/xinghan/datasheetarchive-parts-actor">DatasheetArchive Search</a></h3>
+          <p><a href="https://apify.com/xinghan/datasheetarchive-parts-actor/examples/semiconductor-pdf-datasheet-ecad-flag-batch-finder">PDF Datasheet &amp; ECAD Finder</a> · <a href="https://apify.com/xinghan/datasheetarchive-parts-actor/examples/authorized-distributor-ic-stock-tiered-price-lookup">Authorized Stock &amp; Tiered Price</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>12 Live RapidAPI Hub REST APIs ($0/mo Free Tier)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>API</th><th>Endpoint</th><th>Pricing (USD/mo)</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/hardware-bom-multi-distributor-sourcing-api">Hardware BOM &amp; Multi-Distributor Sourcing</a></td><td><code>/v1/bom/part</code></td><td>$0 / $19 / $59 / $149</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/easyeda-lcsc-3d-ecad-component-api">EasyEDA &amp; LCSC 3D ECAD Component</a></td><td><code>/v1/ecad/component</code></td><td>$0 / $15 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/wireless-eu-red-en-18031-cra-compliance-api">Wireless EU RED EN 18031 &amp; CRA Compliance</a></td><td><code>/v1/wireless/audit</code></td><td>$0 / $29 / $89</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/semiconductor-pcn-eol-security-advisory-api">Semiconductor PCN, EOL &amp; Security Advisory</a></td><td><code>/v1/pcn/notices</code></td><td>$0 / $19 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/pcb-fabrication-instant-quotes-comparator-api">PCB Fabrication Instant Quotes Comparator</a></td><td><code>/v1/pcb/quotes</code></td><td>$0 / $19 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/eu-ted-public-tenders-procurement-api1">EU TED Public Tenders &amp; Procurement</a></td><td><code>/v1/tenders/search</code></td><td>$0 / $19 / $59</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/3gpp-5g-6g-specifications-archive-api">3GPP 5G &amp; 6G Specifications Archive</a></td><td><code>/v1/3gpp/specs</code></td><td>$0 / $19 / $59</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/etsi-telecom-eu-red-standards-api">ETSI Telecom &amp; EU RED Standards</a></td><td><code>/v1/etsi/standards</code></td><td>$0 / $19 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/bluetooth-sig-qualified-products-qdid-api">Bluetooth SIG Qualified Products &amp; QDID</a></td><td><code>/v1/bluetooth/listings</code></td><td>$0 / $19 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/khronos-conformant-gpu-vulkan-openxr-api">Khronos Conformant GPU, Vulkan &amp; OpenXR</a></td><td><code>/v1/khronos/products</code></td><td>$0 / $15 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/open-source-hardware-projects-bom-api">Open-Source Hardware Projects &amp; BOM</a></td><td><code>/v1/projects/search</code></td><td>$0 / $15 / $49</td></tr>
+            <tr><td><a href="https://rapidapi.com/%E6%98%9F%E5%AF%92%E6%98%9F%E5%AF%92/api/electronic-datasheets-oemstrade-stock-api">Electronic Datasheets &amp; OEMsTrade Stock</a></td><td><code>/v1/datasheets/search</code></td><td>$0 / $19 / $49</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>MIT License · Zero scraper source code in this repository</span>
+      <span><a href="https://github.com/xinghan-a/awesome-hardware-sourcing-mcp">Source</a> · <a href="./.well-known/mcp/server-card.json">Server Card</a> · <a href="./.well-known/ai-catalog.json">AI Catalog</a></span>
+    </footer>
+  </div>
+  <script>
+    for (const btn of document.querySelectorAll(".copy-btn")) {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        await navigator.clipboard.writeText(el.innerText);
+        const old = btn.innerText;
+        btn.innerText = "Copied";
+        setTimeout(() => (btn.innerText = old), 1400);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "name": "hardware-sourcing-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency stdio MCP server forwarding hardware BOM sourcing, PCB/PCBA quotes, EasyEDA 3D CAD, datasheets, Bluetooth SIG QDIDs, EU RED/CRA audits, and semiconductor PCN notices to Apify & RapidAPI.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "hardware-sourcing-mcp": "./bin/hardware-sourcing-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/hardware-sourcing-mcp.mjs",
+    "test": "node --test tests/mcp_server.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xinghan-a/awesome-hardware-sourcing-mcp.git"
+  },
+  "homepage": "https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/",
+  "bugs": {
+    "url": "https://github.com/xinghan-a/awesome-hardware-sourcing-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "hardware",
+    "electronics",
+    "bom",
+    "jlcpcb",
+    "lcsc",
+    "pcb",
+    "pcba",
+    "easyeda",
+    "datasheet",
+    "bluetooth-sig",
+    "apify",
+    "rapidapi"
+  ]
+}

@@ -1,0 +1,10 @@
+.git
+node_modules
+tests
+docs
+examples
+samples
+mcp
+DIRECTORY-SUBMISSIONS.md
+*.log
+.env*

@@ -66,6 +66,10 @@ Launch pre-scoped hardware workflows directly from each Actor's public Store pag
 
 ## 3. One-Line MCP Setup
 
+Documentation site: [`xinghan-a.github.io/awesome-hardware-sourcing-mcp`](https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/) · AI Catalog: [`.well-known/ai-catalog.json`](https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/.well-known/ai-catalog.json)
+
+### Option A — Remote Streamable HTTP (No Install)
+
 Connect all 5 live hardware sourcing Actors to **Claude Desktop, Cursor, Windsurf, or any MCP-compatible client** using the Apify MCP endpoint:
 
 ```text
@@ -87,6 +91,49 @@ Ready-to-use config files: [`mcp/claude_desktop_config.json`](mcp/claude_desktop
     }
   }
 }
+```
+
+### Option B — Local Stdio MCP Server (`npx` / Docker, Zero Dependencies)
+
+This repository also ships a zero-dependency Node.js (`>=18`) thin-client stdio MCP server ([`bin/hardware-sourcing-mcp.mjs`](bin/hardware-sourcing-mcp.mjs), [`Dockerfile`](Dockerfile), [`glama.json`](glama.json)) that forwards calls directly to Apify (`Authorization: Bearer`) and RapidAPI (`X-RapidAPI-Key`)—**no scraper logic included, no tokens in URL query strings**.
+
+```json
+{
+  "mcpServers": {
+    "hardware-sourcing": {
+      "command": "npx",
+      "args": ["-y", "github:xinghan-a/awesome-hardware-sourcing-mcp"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN",
+        "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY"
+      }
+    }
+  }
+}
+```
+
+| Tool Name | Backend | Key Required | Purpose |
+| :--- | :---: | :---: | :--- |
+| `bom_sourcing_audit` | Apify | `APIFY_TOKEN` | 5-source BOM pricing, JLCPCB Basic/Extended fee flags, stock risk & 3D `.obj` links |
+| `pcb_fabrication_quotes` | Apify | `APIFY_TOKEN` | Bare PCB (16+ fabs) & turnkey PCBA (7+ fabs) quotes with DHL/FedEx/UPS shipping |
+| `easyeda_ecad_lookup` | Apify | `APIFY_TOKEN` | Schematic symbol pinouts, footprint pad geometry & Wavefront `.obj` 3D URLs |
+| `bluetooth_sig_lookup` | Apify | `APIFY_TOKEN` | Official Bluetooth SIG QDIDs, Declaration Numbers & enforcement flags |
+| `datasheet_and_distributor_search` | Apify | `APIFY_TOKEN` | PDF datasheets, page counts, ECAD flags & authorized distributor price breaks |
+| `rapidapi_bom_part_lookup` | RapidAPI | `RAPIDAPI_KEY` | Low-latency single-MPN multi-distributor stock & price breaks |
+| `rapidapi_wireless_red_cra_audit` | RapidAPI | `RAPIDAPI_KEY` | EU RED EN 18031 cybersecurity & CRA wireless compliance audit signals |
+| `rapidapi_semiconductor_pcn_notices` | RapidAPI | `RAPIDAPI_KEY` | Semiconductor PCN, EOL advisories & silicon errata notices |
+
+Run locally via Docker:
+
+```bash
+docker build -t hardware-sourcing-mcp .
+docker run --rm -i -e APIFY_TOKEN="$APIFY_TOKEN" -e RAPIDAPI_KEY="$RAPIDAPI_KEY" hardware-sourcing-mcp
+```
+
+Run tests (zero network calls):
+
+```bash
+npm test
 ```
 
 ---
