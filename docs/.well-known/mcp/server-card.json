@@ -1,60 +1,38 @@
 {
-  "serverInfo": {
-    "name": "hardware-sourcing-mcp",
-    "version": "1.0.0",
-    "title": "Hardware Sourcing, PCB & Compliance MCP Toolkit",
-    "description": "Pure-HTTP hardware engineering MCP tools accessible via remote Apify Streamable HTTP or zero-dependency local stdio package (npx -y github:xinghan-a/awesome-hardware-sourcing-mcp)."
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.xinghan-a/hardware-sourcing-mcp",
+  "version": "1.0.0",
+  "title": "Hardware Sourcing, PCB & Compliance MCP Toolkit",
+  "description": "Pure-HTTP electronics BOM arbitrage, PCB/PCBA quotes, EasyEDA 3D CAD, datasheets & BLE QDID tools.",
+  "websiteUrl": "https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/",
+  "repository": {
+    "url": "https://github.com/xinghan-a/awesome-hardware-sourcing-mcp",
+    "source": "github"
   },
-  "homepage": "https://xinghan-a.github.io/awesome-hardware-sourcing-mcp/",
-  "repository": "https://github.com/xinghan-a/awesome-hardware-sourcing-mcp",
-  "license": "MIT",
-  "transports": [
+  "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.apify.com/?tools=xinghan/bom-sourcing-aggregator-actor,xinghan/pcbshopper-quotes-actor,xinghan/easyeda-cad-parts-actor,xinghan/bluetooth-sig-listings-actor,xinghan/datasheetarchive-parts-actor",
-      "authentication": {
-        "schemes": ["oauth2", "bearer"]
-      }
-    },
-    {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "github:xinghan-a/awesome-hardware-sourcing-mcp"],
-      "env": ["APIFY_TOKEN", "RAPIDAPI_KEY"]
-    }
-  ],
-  "tools": [
-    {
-      "name": "bom_sourcing_audit",
-      "description": "Compare BOM stock, tiered USD pricing, JLCPCB Basic/Extended fees, PDF datasheets, and EasyEDA 3D OBJ links across 5 sources."
-    },
-    {
-      "name": "pcb_fabrication_quotes",
-      "description": "Compare real-time bare PCB (16+ fabs) and turnkey PCBA (7+ fabs) quotes with DHL/FedEx/UPS shipping and lead time."
-    },
-    {
-      "name": "easyeda_ecad_lookup",
-      "description": "Look up EasyEDA schematic symbol pinouts, PCB footprint pads, and Wavefront .obj 3D model URLs by LCSC C-code or MPN."
-    },
-    {
-      "name": "bluetooth_sig_lookup",
-      "description": "Query official Bluetooth SIG qualified designs, QDIDs, Declaration Numbers, core spec versions, and enforcement flags."
-    },
-    {
-      "name": "datasheet_and_distributor_search",
-      "description": "Search semiconductor PDF datasheets, page counts, ECAD flags, and authorized distributor price breaks."
-    },
-    {
-      "name": "rapidapi_bom_part_lookup",
-      "description": "Low-latency single-part multi-distributor stock and price break lookup via RapidAPI."
-    },
-    {
-      "name": "rapidapi_wireless_red_cra_audit",
-      "description": "Audit wireless chipset or module readiness for EU RED EN 18031 and Cyber Resilience Act via RapidAPI."
-    },
-    {
-      "name": "rapidapi_semiconductor_pcn_notices",
-      "description": "Search semiconductor PCN, EOL, and silicon errata notices via RapidAPI."
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Apify Bearer token (alternatively authenticate via OAuth).",
+          "isRequired": false,
+          "isSecret": true,
+          "value": "Bearer {token}",
+          "variables": {
+            "token": {
+              "description": "Apify API token from https://console.apify.com/settings/integrations.",
+              "isRequired": false,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "supportedProtocolVersions": [
+        "2025-03-26",
+        "2025-06-18"
+      ]
     }
   ]
 }
